@@ -1,6 +1,7 @@
 # ECE-4900
 Photovoltaic analyzer integrating automated motion control, camera acquisition, and image stitching
 https://github.com/berg/ugpibd
+printf '++mode 1\n++loc 16\n' | nc -w 3 127.0.0.1 1234
 # HP 4145A Analyzer Control (GUI v2)
 
 ```bash
