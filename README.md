@@ -2,6 +2,102 @@
 Photovoltaic analyzer integrating automated motion control, camera acquisition, and image stitching
 https://github.com/berg/ugpibd
 printf '++mode 1\n++loc 16\n' | nc -w 3 127.0.0.1 1234
+
+This repository contains the software for our senior project, including motor control, imaging, and analyzer measurements. This guide explains how to download the project, make changes, and upload your work to GitHub.
+
+## 1. First-time setup
+
+Install [Git](https://git-scm.com/downloads) and make sure you have a GitHub account with write access to `ECE-4900`.
+
+Open a terminal (or the terminal in VS Code) and run the following commands, replacing the example name and email with your own:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your-email@example.com"
+```
+
+## 2. Clone the repository
+
+Navigate to the location on your computer where you want to save the project, then run:
+
+```bash
+git clone --recurse-submodules https://github.com/248JO/ECE-4900.git
+cd ECE-4900
+```
+
+The `--recurse-submodules` option automatically downloads the `image_stitch` repository along with the rest of the project. You do not need to clone it separately.
+
+If you already cloned the project without this option, open the `ECE-4900` folder and run:
+
+```bash
+git submodule update --init --recursive
+```
+
+If GitHub asks you to authenticate, follow the sign-in instructions. GitHub does not accept your normal account password for HTTPS Git pushes.
+
+## 3. Pull the latest changes before working
+
+From inside the `ECE-4900` folder, with no uncommitted changes, run:
+
+```bash
+git pull --no-rebase --no-recurse-submodules origin main
+git submodule update --init --recursive
+```
+
+The first command downloads and merges the team's latest changes. The second updates the imaging code to the version selected by the team repository.
+
+Always pull before starting new work to avoid working on outdated files.
+
+## 4. Commit and push your changes
+
+After editing and testing your files, run:
+
+```bash
+git status
+```
+
+This shows which files have changed. Stage only the files you intended to modify. For example, if you edited `main.cpp`:
+
+```bash
+git add main.cpp
+git status
+git commit -m "Update motor control code"
+git push origin main
+```
+
+Replace the filename and commit message with the ones appropriate for your work. You can stage multiple files in one command by listing their paths.
+
+- `git add`: selects the files to include in the commit.
+- `git commit`: saves a snapshot of those changes locally.
+- `git push`: uploads your commits to GitHub.
+
+Avoid `git add .` because it may include generated files or unintended changes to the imaging submodule.
+
+## 5. If your push is rejected
+
+If someone else pushed changes before you, Git may reject your push. After committing your own work and making sure you have no other uncommitted changes, run:
+
+```bash
+git pull --no-rebase --no-recurse-submodules --no-edit origin main
+git submodule update --init --recursive
+git push origin main
+```
+
+If any command reports an error or a merge conflict, stop and contact a team member before continuing. Do not force push or reset the repository.
+
+## 6. Important: the image_stitch submodule
+
+`image_stitch/` is a separate Git repository maintained by the imaging lead. Team members can use the imaging software normally, but should not modify, commit, or push files inside this folder, or stage the folder itself in `ECE-4900` unless a change is needed and agreed upon.
+
+## 7. Team guidelines
+
+- Run Git commands from the main `ECE-4900` folder, not from `image_stitch/`.
+- Pull before working and commit only your own intended changes.
+- Use short, descriptive commit messages.
+- Do not commit virtual environments, Python caches, `.DS_Store` files, or unnecessary generated output.
+- Never use `git push --force` on the shared repository.
+
+
 # HP 4145A Analyzer Control (GUI v2)
 
 ```bash
